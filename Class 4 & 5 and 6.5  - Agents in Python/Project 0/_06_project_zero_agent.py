@@ -11,24 +11,41 @@ from email import message
 import json
 import os
 
+import requests
 from dotenv import load_dotenv
 
 load_dotenv()
 
-
-SAMPLE_WEATHER = {
-    "tokyo": {"celsius": 22, "conditions": "partly cloudy"},
-    "delhi": {"celsius": 34, "conditions": "clear skies"},
-    "london": {"celsius": 15, "conditions": "light rain"},
-}
+OPENWEATHER_API_KEY = os.environ.get("OPENWEATHER_API_KEY")
 
 
 def get_weather(city: str) -> str:
-    """Get the current weather for a city. Returns a string with the temperature and conditions, or an error message if the city is not found."""
-    data = SAMPLE_WEATHER.get(city.lower())
-    if data is None:
-        return f"No weather data for {city!r}."
-    return f"{city.title()}: {data['celsius']}C, {data['conditions']}"
+    if not OPENWEATHER_API_KEY:
+        return "OpenWeatherMap API key not configured."
+
+    response = requests.get(
+        "https://api.openweathermap.org/data/2.5/weather",
+        params={"q": city, "appid": OPENWEATHER_API_KEY, "units": "metric"},
+        timeout=10,
+    )
+    data = response.json()
+
+    if response.status_code != 200:
+        return f"No weather data for {city!r}: {data.get('message', 'unknown error')}."
+
+    celsius = data["main"]["temp"]
+    conditions = data["weather"][0]["description"]
+    return f"{city.title()}: {celsius}C, {conditions}"
+
+
+def add_number(a, b):
+    """Adding two Numbers"""
+    return a + b
+
+
+def sub_number(a, b):
+    """Subtracting a - b"""
+    return a - b
 
 
 def get_currency(from_currency: str, to_currency: str) -> str:
@@ -50,13 +67,45 @@ TOOL_SCHEMAS = [
                 "required": ["city"],
             },
         },
-    }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "add_number",
+            "description": "Add two numbers together.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "a": {"type": "number"},
+                    "b": {"type": "number"},
+                },
+                "required": ["a", "b"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "sub_number",
+            "description": "Subtract b from a.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "a": {"type": "number"},
+                    "b": {"type": "number"},
+                },
+                "required": ["a", "b"],
+            },
+        },
+    },
 ]
 
-def get_currency(from_currency: str, to_currency: str) -> str:
-    pass
-
-TOOLS_BY_NAME = {"get_weather": get_weather,'get_currency':get_currency}
+TOOLS_BY_NAME = {
+    "get_weather": get_weather,
+    "add_number": add_number,
+    "sub_number": sub_number,
+    "get_currency": get_currency,
+}
 
 def call_tools_async(tool_calls, messages):
     """Call the tools asynchronously and append the results to messages."""
@@ -154,7 +203,16 @@ def chat() -> None:
     """A minimal terminal REPL. conversation_memory is the agent's entire
     memory -- a plain list, grown by run_agent() on every turn.
     """
-    conversation_memory: list[dict] = []
+    conversation_memory: list[dict] = [
+        {
+            "role": "system",
+            "content": (
+                "You are a helpful assistant. You have tools available "
+                "(get_weather, add_number, sub_number) — use them whenever "
+                "they apply instead of refusing or answering from memory."
+            ),
+        }
+    ]
     print("Type a question (Ctrl+C to quit).")
 
     while True:

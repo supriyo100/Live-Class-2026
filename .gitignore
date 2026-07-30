@@ -1,0 +1,36 @@
+# Environment / secrets
+.env
+*.env
+.env.*
+!.example.env
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs
+*.log
+
+# Virtual environments
+.venv
+.venv/
+venv/
+env/
+
+# Generated graph artifacts
+graphify-out/
+graphify-raw/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -13,6 +13,15 @@
 Each file is independent and can be run on its own. All files require a real API key --
 there is no offline stand-in.
 
+## Understanding the agent loop
+
+[`_06_project_zero_agent.md`](_06_project_zero_agent.md) walks through
+`_06_project_zero_agent.py` in detail: a flowchart of the model/tool loop
+(`assets/agent_loop_flowchart.svg`), and a comparison of three ways to build
+a tool schema -- a hand-written dict, a Pydantic model's `model_json_schema()`,
+and a decorator that derives the schema from a function's signature and
+docstring.
+
 ## Setup
 
 ```bash
