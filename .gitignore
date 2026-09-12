@@ -1,12 +1,11 @@
-# Environment / secrets
-.env
-*.env
-.env.*
-!.example.env
-!.env.example
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
 
-# Dependencies
-node_modules/
+# Claude Code local session logs (not class content)
+.claude/
 
 # Python
 __pycache__/
@@ -15,22 +14,38 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.venv
+.venv/
+.venv*/
+venv/
+env/
+
+# Dependencies
+node_modules/
 
 # Logs
 *.log
 
-# Virtual environments
-.venv
-.venv/
-venv/
-env/
+# Secrets — every class folder ships a `.env.example` instead
+.env
+*.env
+.env.*
+!.env.example
+!*.example.env
+!.example.env
+
+# Notebook checkpoints
+.ipynb_checkpoints/
 
 # Generated graph artifacts
 graphify-out/
 graphify-raw/
 
-# OS / editor
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
+# Pre-restructure local scaffolding — superseded by the dated Weekend NN folders,
+# kept on disk locally but never tracked (only stray .venv/.env content lives in these)
+/Class 1 Python AI/
+/Class 4 & 5 and 6.5  - Agents in Python/
+/Class 6  - Langchain Starts/
+/Class 7 - Langchain/
+/class 9 - Langchain Agents + Project/
+/class2v2/
