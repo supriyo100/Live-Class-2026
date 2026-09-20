@@ -1,7 +1,6 @@
 """
-TimeTrack's persistence layer -- SQLite, shared by the website and the MCP
-server, exactly like RecipeBox's was. One real, professional use case this
-time: logging billable hours against projects, and summarizing them.
+TimeTrack's persistence layer -- SQLite, shared by every tool in this
+project. Same tested file from the Persistence video, unchanged.
 """
 import sqlite3
 from pathlib import Path

@@ -56,3 +56,6 @@ def plan_weekly_meals() ->str:
 
 if __name__ == "__main__":
     mcp.run()
+
+
+# CLIENT_PORT=9999 npx @modelcontextprotocol/inspector python3 recipebox_fastmcp.py
