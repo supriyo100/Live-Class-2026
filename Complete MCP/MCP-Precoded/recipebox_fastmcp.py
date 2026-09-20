@@ -35,8 +35,24 @@ def get_recipe(recipe_id: int) -> dict:
 @mcp.tool
 def search_recipes(tag: str) -> list[dict]:
     """Search recipes by a single tag, e.g. 'quick' or 'vegetarian'."""
+   
     return [{"id": k, **v} for k, v in RECIPES.items() if tag in v["tags"]]
 
+## Resource
+VALID_TAGS =["quick","vegeterian","sunday","meat","vegan"]
+
+
+
+@mcp.resource("reciepe://tags")
+def valid_tags() -> list [str]:
+    """Return a list of all valid tags for reciepes"""
+    return VALID_TAGS
+
+@mcp.prompt
+def plan_weekly_meals() ->str:
+    """Plan a weeks worth of meals, using receipies from the box"""
+    return "I will plan a weeks worth of meals"
+ 
 
 if __name__ == "__main__":
     mcp.run()

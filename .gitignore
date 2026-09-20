@@ -19,7 +19,7 @@ __pycache__/
 .venv*/
 venv/
 env/
-
+Agent_3.0/.venv/
 # Dependencies
 node_modules/
 

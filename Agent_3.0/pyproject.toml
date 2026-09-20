@@ -15,4 +15,6 @@ dependencies = [
     "requests>=2.34.2",
     "langchain-groq>=0.2.0",
     "ipykernel>=6.29.0",
+    "mcp",
+    "fastmcp",
 ]
